@@ -24,8 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: taiki-e/install-action@c6abb12b35c12a78807a53a39c066efbf7a90a24 # cargo-nextest
-      - uses: taiki-e/install-action@060e1ca5efb86145f8fb4674e9806917e262b5a8 # cargo-llvm-cov
+      - uses: taiki-e/install-action@aab8358fcfe47bd5e7d5ab1415d5fa622923eb40 # cargo-nextest
+      - uses: taiki-e/install-action@51498d004c08cfdfec942a289c56252b601ae011 # cargo-llvm-cov
       - name: format
         run: cargo fmt --check
       - name: lint
@@ -63,7 +63,7 @@ jobs:
         run: |
           rustup install ${{ matrix.rust }}
           rustup override set ${{ matrix.rust }}
-      - uses: taiki-e/install-action@c6abb12b35c12a78807a53a39c066efbf7a90a24 # cargo-nextest
+      - uses: taiki-e/install-action@aab8358fcfe47bd5e7d5ab1415d5fa622923eb40 # cargo-nextest
       - name: Test w/ aws-lc-rs (default feature)
         env:
           POSTGRES_VERSION: ${{ matrix.postgres }}
